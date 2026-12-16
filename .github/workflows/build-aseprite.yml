@@ -114,7 +114,7 @@ jobs:
         shell: bash
         run: |
           curl -L -o Skia-Windows-Release-x64.zip https://github.com/aseprite/skia/releases/download/${{ env.SKIA_VERSION }}/Skia-Windows-Release-x64.zip
-          unzip Skia-Windows-Release-x64.zip -d skia
+          7z x Skia-Windows-Release-x64.zip -oskia > /dev/null  # unzip is gone from newer Windows runner images
       - uses: aseprite/get-ninja@main
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Generating Makefiles
