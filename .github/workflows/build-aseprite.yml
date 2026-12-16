@@ -115,7 +115,6 @@ jobs:
         run: |
           curl -L -o Skia-Windows-Release-x64.zip https://github.com/aseprite/skia/releases/download/${{ env.SKIA_VERSION }}/Skia-Windows-Release-x64.zip
           7z x Skia-Windows-Release-x64.zip -oskia > /dev/null  # unzip is gone from newer Windows runner images
-      - uses: aseprite/get-ninja@main
       - uses: ilammy/msvc-dev-cmd@v1
       - name: Generating Makefiles
         shell: bash
@@ -133,7 +132,7 @@ jobs:
       - name: Compiling
         shell: bash
         working-directory: aseprite/build
-        run: ninja
+        run: ninja --version && ninja  # ninja comes with Visual Studio, on PATH after msvc-dev-cmd
       - name: Clean up build folder
         working-directory: aseprite/build/bin
         shell: bash
